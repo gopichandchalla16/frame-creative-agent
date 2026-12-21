@@ -33,16 +33,23 @@ export function snapshot(r) {
     .filter(
       (f) => /^https:\/\//i.test(f.url) && /^(image|video)\//.test(f.mime_type),
     )
+  // Plans and export links may arrive as blocks outside output_text.
+  const blocks = (r.output || [])
+    .filter((item) => item.type === "message")
+    .flatMap((item) => item.content)
+    .filter((part) => part.type === "fal.block")
+    .map((part) => part.fallback_text)
   return {
     id: r.id,
     conversation: r.fal.conversation_id,
     phase: r.fal.phase,
-    text: r.output_text,
+    text: [r.output_text, ...blocks].filter(Boolean).join("\n\n"),
     files,
     pending: r.pending_inputs,
-    error: r.error
-      ? "Generation failed. Check your fal account and prompt."
-      : undefined,
+    error:
+      r.error || ["failed", "incomplete", "cancelled"].includes(r.status)
+        ? "Generation failed. Check your fal account and prompt."
+        : undefined,
   }
 }
 
@@ -65,8 +72,8 @@ export async function* observe(agent, b) {
 }
 
 export function app(agent, port) {
-  const host = "127.0.0.1:" + port
   return createServer(async (req, res) => {
+    const host = "127.0.0.1:" + (port || req.socket.localPort)
     res.setHeader("Cache-Control", "no-store")
     if (req.headers.host !== host) {
       res.writeHead(403).end()
@@ -112,9 +119,12 @@ export function app(agent, port) {
         }
     } catch (e) {
       send({
-        error: [401, 403].includes(e.status)
-          ? "Check your fal key and AGENT permission."
-          : "Could not finish. Check your connection, inputs and fal balance. A submitted job may still run.",
+        error:
+          e.status === 402
+            ? "Insufficient fal credit. Check billing before retrying."
+            : [401, 403].includes(e.status)
+              ? "Check your fal key and AGENT permission."
+              : "Could not finish. Check your connection, inputs and fal balance. A submitted job may still run.",
       })
     }
     res.end()

@@ -34,3 +34,14 @@ The browser posts JSON to a loopback-only Node server. It streams newline-delimi
 The alpha client is pinned in package-lock.json. See [input handling](https://fal.ai/docs/documentation/agent/sdk/inputs) and [media](https://fal.ai/docs/documentation/agent/sdk/media). This is a single-user local app. Add authentication, per-user authorization, quotas and rate limits before exposing a shared key online.
 
 [Product write-up](Frame-Writeup.pdf)
+
+## Review walkthrough
+
+1. In `app.js`, the composer submits the prompt and optional reference. The Send button locks while a request is active, so a double click won't start two runs.
+2. In `server.js`, `requestFor` converts a reference into an image input. `observe` starts an SDK stream, answers an existing request or reconnects to a response.
+3. `snapshot` selects final artifacts when available, includes readable plan text and keeps usable media even if a later step fails. The browser reads one JSON object per line and updates the current reply.
+4. A follow-up keeps the conversation ID. An approval uses the response ID and input request ID plus an idempotency key. After a dropped connection, checking the job observes the existing response without submitting another generation.
+
+### Test coverage
+
+`npm test` runs without a key or charges. The integration test exercises the HTTP server and the installed SDK with a simulated fal transport. It covers a plan, approval and image result. A separate test covers missing credentials and cross-origin requests. These checks do not verify a paid model run. Use the live acceptance check above for that.

@@ -1,16 +1,16 @@
 {
   "name": "frame",
   "version": "1.0.0",
-  "description": "",
+  "description": "Creative chat for image and video generation with fal Agent",
   "scripts": {
     "test": "node --test",
     "start": "node --env-file-if-exists=.env server.js"
   },
   "keywords": [],
-  "author": "",
+  "author": "Gopichand Challa",
   "type": "module",
   "dependencies": {
     "@fal-ai/client": "1.11.0-alpha.4"
   },
-  "private": "true"
+  "private": true
 }
