@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  />
+  <title>Frame / Creative studio</title
+  ><link rel="stylesheet" href="/style.css" />
+  <header>
+    <strong>✳ Frame</strong><span>Creative studio</span
+    ><button id="fresh">＋ New chat</button>
+  </header>
+  <main>
+    <section id="intro">
+      <small>01 &nbsp; / &nbsp; START WITH AN IDEA</small>
+      <h1>What do you want<br />to <i>make today?</i></h1>
+      <p>Describe a shot, bring an image, or start with a brief below.</p>
+      <div class="grid">
+        <button
+          data-prompt="Create a square product photograph of a cobalt ceramic cup on a poolside tile. Hard sunlight, rippling reflections."
+        >
+          <b></b>Product photo ↗
+        </button>
+        <button
+          data-prompt="Generate a short cinematic video of the sun rising over layered red dunes. Slow push in, no text."
+        >
+          <b></b>Desert film ↗
+        </button>
+        <button
+          data-prompt="Create a vertical screen printed poster with a lime moon and pine silhouettes. Use only two inks."
+        >
+          <b></b>Graphic poster ↗
+        </button>
+      </div>
+    </section>
+    <section id="thread" aria-live="polite"></section>
+  </main>
+  <footer>
+    <form id="composer">
+      <textarea
+        id="idea"
+        maxlength="4000"
+        placeholder="Describe an image, video or edit…"
+        aria-label="Your prompt"
+        required
+      ></textarea>
+      <input
+        id="reference"
+        type="url"
+        pattern="https://.+"
+        placeholder="https://… Public image URL"
+        aria-label="Public image URL"
+        hidden
+      />
+      <div>
+        <button type="button" id="attach">＋ Image URL</button
+        ><button id="send">Send ↑</button>
+      </div>
+    </form>
+    <center>
+      Uses fal credits · Chats stay in this tab · Save results before links
+      expire
+    </center>
+  </footer>
+  <script type="module" src="/app.js"></script>
+</html>

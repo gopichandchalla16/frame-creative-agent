@@ -1,0 +1,16 @@
+{
+  "name": "frame",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "test": "node --test",
+    "start": "node --env-file-if-exists=.env server.js"
+  },
+  "keywords": [],
+  "author": "",
+  "type": "module",
+  "dependencies": {
+    "@fal-ai/client": "1.11.0-alpha.4"
+  },
+  "private": "true"
+}
