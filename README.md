@@ -12,9 +12,13 @@
 3. Show cost estimates and enforce spending limits so experiments stay within budget.
 4. Save reusable briefs so a series of shots can share the same style.
 
+## Try the interface without credits
+
+Run `npm ci` and `npm start`, then open [the offline walkthrough](http://127.0.0.1:3100/?sample). Send the preset brief, select Midnight blue, continue and approve. Type “make it warmer” to compare the two posters. This scripted path uses two local SVG illustrations. It never contacts fal and does not demonstrate model quality.
+
 ## Run locally
 
-Use Node.js 24 and npm. No build step or app login. Create a server key with the AGENT preset using the [fal quickstart](https://fal.ai/docs/documentation/agent/sdk/quickstart). You need fal access and credit. Requests can cost money, including follow-ups.
+Use Node.js 24 and npm. No build step or app login. Create a server key with the AGENT preset using the [fal quickstart](https://fal.ai/docs/documentation/agent/sdk/quickstart). If the AGENT preset is missing, check access with fal before buying credit. Live generation requires an eligible account and available credit or a qualifying offer. Requests can cost money, including follow-ups.
 
 1. In the repository root run `npm ci`.
 2. Copy `.env.example` to `.env` and set `FAL_KEY` there. Never commit or share this key.

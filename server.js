@@ -82,11 +82,20 @@ export function app(agent, port) {
     const type = new Map([
       ["/", "text/html"],
       ["/app.js", "text/javascript"],
+      ["/walkthrough.js", "text/javascript"],
+      ["/night.svg", "image/svg+xml"],
+      ["/sunset.svg", "image/svg+xml"],
       ["/style.css", "text/css"],
-    ]).get(req.url)
+    ]).get(req.url === "/?sample" ? "/" : req.url)
     if (type) {
       res.setHeader("Content-Type", type + "; charset=utf-8")
-      res.end(readFileSync(req.url === "/" ? "index.html" : req.url.slice(1)))
+      res.end(
+        readFileSync(
+          req.url.startsWith("/?") || req.url === "/"
+            ? "index.html"
+            : req.url.slice(1),
+        ),
+      )
       return
     }
     if (
@@ -123,7 +132,7 @@ export function app(agent, port) {
           e.status === 402
             ? "Insufficient fal credit. Check billing before retrying."
             : [401, 403].includes(e.status)
-              ? "Check your fal key and AGENT permission."
+              ? "fal denied access. Check your key, account permissions and balance before retrying."
               : "Could not finish. Check your connection, inputs and fal balance. A submitted job may still run.",
       })
     }

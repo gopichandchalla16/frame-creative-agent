@@ -201,3 +201,15 @@ article input[type="text"] {
     font-size: 10px;
   }
 }
+#sample {
+  padding: 12px;
+  background: #e6edd9;
+  margin-bottom: 16px;
+  border-radius: 10px;
+}
+#sample a {
+  display: inline;
+}
+#try {
+  font-size: 14px;
+}

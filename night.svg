@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 600" width="480" height="600">
+  <title>High Country, night edition</title>
+  <rect width="480" height="600" fill="#204583"/>
+  <circle cx="295" cy="202" r="124" fill="#d9fa94"/>
+  <path fill="#5789bf" d="M0 289L103 177 172 256 216 228 308 316 414 187 480 235V600H0Z"/>
+  <path fill="#0b2135" d="M0 254L138 335 170 314 252 359 382 287 412 300 480 253V600H0Z"/>
+  <path d="M262 358Q385 365 248 378T314 417Q108 388 233 376T262 358" fill="#d9fa94"/>
+  <g fill="#d9fa94" font-family="sans-serif" text-anchor="middle">
+    <text x="240" y="46" font-size="12" letter-spacing="5">THE RIDGE SERIES</text>
+    <text x="240" y="503" font-family="serif" font-size="66" letter-spacing="-3">High Country</text>
+    <text x="240" y="552" font-size="13" letter-spacing="4">NIGHT EDITION</text>
+  </g>
+</svg>

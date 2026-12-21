@@ -1,3 +1,19 @@
+import { walkthrough } from "./walkthrough.js"
+const sample = new URLSearchParams(location.search).has("sample")
+async function* live(body) {
+  const res = await fetch("/run", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(body),
+  })
+  if (!res.ok) throw Error()
+  let buffer = ""
+  for await (const chunk of res.body.pipeThrough(new TextDecoderStream())) {
+    const lines = (buffer + chunk).split("\n")
+    buffer = lines.pop()
+    for (const line of lines) yield JSON.parse(line)
+  }
+}
 const $ = (id) => document.getElementById(id)
 const idea = $("idea"),
   ref = $("reference"),
@@ -122,27 +138,19 @@ async function run(body, label) {
   waiting = false
   lock()
   if (label) add(thread, "div", label, { className: "user" })
-  const box = add(thread, "article", "✳ Connecting to fal…")
+  const box = add(
+    thread,
+    "article",
+    sample ? "Opening example…" : "✳ Connecting to fal…",
+  )
   window.scrollTo(0, document.body.scrollHeight)
   let last
   try {
-    const res = await fetch("/run", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(body),
-    })
-    if (!res.ok) throw Error()
-    let buffer = ""
-    for await (const chunk of res.body.pipeThrough(new TextDecoderStream())) {
-      const lines = (buffer + chunk).split("\n")
-      buffer = lines.pop()
-      for (const line of lines) {
-        const s = JSON.parse(line)
-        if (!s.phase) throw new Error(s.error, { cause: "server" })
-        conversation = s.conversation
-        last = s
-        display(box, s)
-      }
+    for await (const s of sample ? walkthrough(body) : live(body)) {
+      if (!s.phase) throw new Error(s.error, { cause: "server" })
+      conversation = s.conversation
+      last = s
+      display(box, s)
     }
     if (!["waiting_for_input", "finished"].includes(last?.phase)) throw Error()
     waiting = last.phase === "waiting_for_input"
@@ -202,7 +210,19 @@ $("composer").onsubmit = (e) => {
   add(thread, "div", prompt + (image ? "\n" + image : ""), {
     className: "user",
   })
+  idea.readOnly = false
   idea.value = ref.value = ""
   ref.hidden = true
   run({ prompt, image, conversation })
+}
+
+if (sample) {
+  $("sample").hidden = false
+  $("intro").hidden = true
+  $("attach").hidden = true
+  idea.value = "Design a mountain poster for High Country."
+  idea.readOnly = true
+  idea.placeholder = "Try ‘make it warmer’ or ‘switch to night’"
+  document.querySelector("center").textContent =
+    "Scripted example · No AI calls or charges"
 }
